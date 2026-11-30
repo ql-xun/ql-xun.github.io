@@ -1,33 +1,28 @@
 (function () {
   "use strict";
 
-  const storageKey = "qlx-site-language";
   const root = document.documentElement;
   const toggle = document.getElementById("languageToggle");
   const backToTop = document.getElementById("backToTop");
   const page = root.dataset.page || "home";
   const contentVersion = "20261011-4";
-  const chineseRegions = new Set(["CN", "HK", "MO", "TW"]);
-  const readLanguageQuery = () => new URLSearchParams(window.location.search).get("lang");
-  const queryLanguage = readLanguageQuery();
-  let savedLanguage = null;
 
-  try {
-    if (page !== "journals") savedLanguage = window.localStorage.getItem(storageKey);
-  } catch (_) {
-    // Local storage can be unavailable in privacy-restricted browsers.
+  function languageFromUrl() {
+    const language = new URLSearchParams(window.location.search).get("lang");
+    return language === "en" || language === "zh" ? language : (page === "journals" ? "zh" : "en");
   }
 
-  function normalizeLanguage(value) {
-    return value && value.toLowerCase().startsWith("zh") ? "zh" : "en";
+  function setPersonalUrlLanguage(url, language) {
+    if (language === "zh") url.searchParams.set("lang", "zh");
+    else url.searchParams.delete("lang");
   }
 
-  function applyLanguage(language, remember) {
-    const selected = normalizeLanguage(language);
+  function applyLanguage(selected) {
     root.dataset.lang = selected;
     root.lang = selected === "zh" ? "zh-CN" : "en";
     if (toggle) {
       toggle.textContent = selected === "zh" ? "English" : "中文";
+      toggle.lang = selected === "zh" ? "en" : "zh-CN";
       toggle.setAttribute("aria-label", selected === "zh" ? "Switch to English" : "切换至中文");
     }
     const titles = {
@@ -42,13 +37,11 @@
       image.alt = selected === "zh" ? image.dataset.altZh : image.dataset.altEn;
     });
 
-    if (remember) {
-      try {
-        window.localStorage.setItem(storageKey, selected);
-      } catch (_) {
-        // Local storage can be unavailable in privacy-restricted browsers.
-      }
-    }
+    document.querySelectorAll("[data-personal-nav]").forEach(function (link) {
+      const url = new URL(link.href);
+      setPersonalUrlLanguage(url, selected);
+      link.href = url.href;
+    });
   }
 
   function bilingualElement(tagName, className, values) {
@@ -206,19 +199,17 @@
       });
   }
 
-  const explicitLanguage = queryLanguage === "zh" || queryLanguage === "en" ? queryLanguage : null;
-  const browserLanguage = normalizeLanguage(navigator.language || "en");
-  if (page === "journals") {
-    const applyJournalLanguage = () => applyLanguage(readLanguageQuery() === "en" ? "en" : "zh", false);
-    applyJournalLanguage();
-    window.addEventListener("popstate", applyJournalLanguage);
-  } else {
-    applyLanguage(explicitLanguage || savedLanguage || browserLanguage, Boolean(explicitLanguage));
-  }
+  const applyUrlLanguage = () => applyLanguage(languageFromUrl());
+  applyUrlLanguage();
+  window.addEventListener("popstate", applyUrlLanguage);
 
-  if (toggle) {
+  if (toggle && page !== "journals") {
     toggle.addEventListener("click", function () {
-      applyLanguage(root.dataset.lang === "zh" ? "en" : "zh", true);
+      const selected = root.dataset.lang === "zh" ? "en" : "zh";
+      const url = new URL(window.location.href);
+      setPersonalUrlLanguage(url, selected);
+      window.history.replaceState(window.history.state, "", url);
+      applyLanguage(selected);
     });
   }
 
@@ -237,32 +228,4 @@
 
   loadCollection("content/hobbies.json?v=" + contentVersion, "hobbiesContent", renderHobby);
   loadCollection("content/thoughts.json?v=" + contentVersion, "thoughtsContent", renderThought);
-
-  if (page !== "journals" && !explicitLanguage && !savedLanguage) {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(function () {
-      controller.abort();
-    }, 1800);
-
-    fetch("https://api.country.is/", {
-      signal: controller.signal,
-      referrerPolicy: "no-referrer",
-      headers: { Accept: "application/json" }
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Country lookup failed");
-        return response.json();
-      })
-      .then(function (data) {
-        if (data && data.country) {
-          applyLanguage(chineseRegions.has(String(data.country).toUpperCase()) ? "zh" : "en", false);
-        }
-      })
-      .catch(function () {
-        // Browser language remains the fallback.
-      })
-      .finally(function () {
-        window.clearTimeout(timeout);
-      });
-  }
 })();

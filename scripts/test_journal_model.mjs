@@ -16,22 +16,31 @@ test("journal page has no personal-home controls or branding", () => {
   assert.match(html, /rel="icon" href="\.\/favicon\.svg(?:\?v=[\w-]+)?"/);
 });
 
-test("journal language defaults to Chinese in isolation and follows history; homepage toggle still works", () => {
+function loadSiteLanguage(page, search, toggle = null, nav = []) {
   const source = readFileSync(new URL("../assets/js/site.js", import.meta.url), "utf8");
-  function setup(page, search, toggle = null) {
-    const root = { dataset: { page } };
-    const document = { documentElement: root, getElementById: id => id === "languageToggle" ? toggle : null,
-      querySelectorAll: () => [] };
-    const events = new Map();
-    let saved = "en";
-    const writes = [];
-    const window = { location: { search }, addEventListener: (event, fn) => events.set(event, fn),
-      localStorage: { getItem: () => saved, setItem: (key, next) => { saved = next; writes.push([key, next]); } } };
-    runInNewContext(source, { document, window, URLSearchParams, navigator: { language: "en" } });
-    return { root, document, window, writes, events };
-  }
+  const root = { dataset: { page } };
+  const document = {
+    documentElement: root,
+    getElementById: id => id === "languageToggle" ? toggle : null,
+    querySelectorAll: selector => selector === "[data-personal-nav]" ? nav : [],
+  };
+  const events = new Map();
+  const window = {
+    location: new URL(search || "/", "https://ql-xun.github.io/"),
+    addEventListener: (event, callback) => events.set(event, callback),
+    history: { replaceState: (_state, _title, url) => { window.location = new URL(url); } },
+    get localStorage() { assert.fail("UI language should not read or write browser storage"); },
+  };
+  runInNewContext(source, {
+    document, window, URL, URLSearchParams, navigator: { language: "zh-CN" },
+    fetch: () => assert.fail("UI language must not request location"),
+  });
+  return { root, document, window, events };
+}
+
+test("journal language still defaults to Chinese and follows history", () => {
   for (const [search, lang] of [["", "zh"], ["?view=library", "zh"], ["?lang=fr", "zh"], ["?lang=zh", "zh"], ["?lang=en", "en"]]) {
-    const { root, document, window, events, writes } = setup("journals", search);
+    const { root, document, window, events } = loadSiteLanguage("journals", search);
     assert.equal(root.dataset.lang, lang);
     assert.equal(document.title, lang === "zh" ? "期刊观察" : "Journal Explorer");
     window.location.search = "?lang=en&view=library";
@@ -40,16 +49,33 @@ test("journal language defaults to Chinese in isolation and follows history; hom
     window.location.search = "";
     events.get("popstate")();
     assert.equal(root.lang, "zh-CN");
-    assert.deepEqual(writes, []);
+  }
+});
+
+test("personal pages open in English and keep an explicit Chinese choice in navigation", () => {
+  for (const page of ["home", "hobbies", "thoughts"]) {
+    assert.equal(loadSiteLanguage(page, "").root.lang, "en");
+    assert.equal(loadSiteLanguage(page, "?lang=en").root.lang, "en");
+    assert.equal(loadSiteLanguage(page, "?lang=invalid").root.lang, "en");
+    assert.equal(loadSiteLanguage(page, "?lang=zh").root.lang, "zh-CN");
   }
   let click;
   const toggle = { setAttribute() {}, addEventListener: (event, fn) => { if (event === "click") click = fn; } };
-  const home = setup("home", "?lang=zh", toggle);
+  const nav = [{ href: "https://ql-xun.github.io/hobbies.html" }];
+  const home = loadSiteLanguage("home", "?source=test#about", toggle, nav);
+  assert.equal(home.document.title, "Qinglin Xun | Homepage");
+  assert.equal(toggle.textContent, "中文");
+  click();
   assert.equal(home.document.title, "荀清林｜主页");
   assert.equal(toggle.textContent, "English");
+  assert.equal(home.window.location.search, "?source=test&lang=zh");
+  assert.equal(home.window.location.hash, "#about");
+  assert.equal(nav[0].href, "https://ql-xun.github.io/hobbies.html?lang=zh");
   click();
   assert.equal(home.document.title, "Qinglin Xun | Homepage");
   assert.equal(toggle.textContent, "中文");
+  assert.equal(home.window.location.search, "?source=test");
+  assert.equal(nav[0].href, "https://ql-xun.github.io/hobbies.html");
 });
 
 test("rank summaries use the JIF quartile range, not a best-only value; missing is null", () => {

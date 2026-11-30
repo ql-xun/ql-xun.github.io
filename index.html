@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" class="personal-site">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,13 @@
   <meta property="og:description" content="Research in network measurement, GPU-accelerated computing, and wireless physical-layer systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ql-xun.github.io/">
-  <meta property="og:image" content="https://ql-xun.github.io/images/Qinglin.png">
+  <meta property="og:image" content="https://ql-xun.github.io/images/qinglin-xun-headshot.webp">
   <link rel="canonical" href="https://ql-xun.github.io/">
   <link rel="alternate" hreflang="en" href="https://ql-xun.github.io/?lang=en">
   <link rel="alternate" hreflang="zh-CN" href="https://ql-xun.github.io/?lang=zh">
   <link rel="alternate" hreflang="x-default" href="https://ql-xun.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261011-4">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261130-2">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -25,23 +25,23 @@
       "name": "Qinglin Xun",
       "alternateName": "荀清林",
       "url": "https://ql-xun.github.io/",
-      "image": "https://ql-xun.github.io/images/Qinglin.png",
+      "image": "https://ql-xun.github.io/images/qinglin-xun-headshot.webp",
       "affiliation": [
         {"@type": "CollegeOrUniversity", "name": "Sun Yat-sen University"},
         {"@type": "Organization", "name": "Pengcheng Laboratory"}
       ],
-      "knowsAbout": ["Network measurement", "GPU computing", "Massive MIMO", "Wireless communications"]
+      "knowsAbout": ["Network measurement", "Data center networks", "GPU computing", "Massive MIMO"]
     }
   </script>
 </head>
 <body>
   <header class="site-header">
     <div class="topbar">
-      <a class="brand" href="index.html" aria-label="Qinglin Xun home">Qinglin Xun Homepage</a>
+      <a class="brand" href="index.html" data-personal-nav aria-label="Qinglin Xun home">Qinglin Xun Homepage</a>
       <nav class="topnav" aria-label="Primary navigation">
-        <a href="index.html" aria-current="page"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a>
-        <a href="hobbies.html"><span class="lang-en">Hobbies</span><span class="lang-zh">兴趣爱好</span></a>
-        <a href="thoughts.html"><span class="lang-en">Thoughts</span><span class="lang-zh">思考</span></a>
+        <a href="index.html" data-personal-nav aria-current="page"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a>
+        <a href="hobbies.html" data-personal-nav><span class="lang-en">Hobbies</span><span class="lang-zh">兴趣爱好</span></a>
+        <a href="thoughts.html" data-personal-nav><span class="lang-en">Thoughts</span><span class="lang-zh">思考</span></a>
         <a href="/tools/journals/"><span class="lang-en">Tools</span><span class="lang-zh">工具</span></a>
       </nav>
       <button id="languageToggle" class="language-toggle" type="button" aria-label="切换至中文" aria-live="polite">中文</button>
@@ -49,36 +49,44 @@
   </header>
 
   <main class="site-shell">
-    <section id="about" class="page-section about-layout">
+    <section id="about" class="page-section about-layout" aria-labelledby="profile-name">
+      <h1 id="profile-name" lang="en">Qinglin Xun <span lang="zh-CN">荀清林</span></h1>
+      <div class="bio-panel" lang="en">
+        <p>I am a Ph.D. candidate in Information and Communication Engineering at Sun Yat-sen University, advised by <a href="https://sece.sysu.edu.cn/szll/js/rztx/1135748.htm" target="_blank" rel="noopener">Prof. Jinbei Zhang</a>. I also work as a research assistant at Pengcheng Laboratory under the guidance of <a href="https://liweichao.github.io/" target="_blank" rel="noopener">Associate Research Fellow Weichao Li</a>.</p>
+        <p>During my doctoral studies, I have contributed to several projects under China’s National Key Research and Development Program. My research focuses on network measurement and communication algorithm acceleration, particularly performance monitoring in data center networks and GPU acceleration of wireless physical-layer algorithms.</p>
+      </div>
+      <div class="about-portrait">
+        <img class="profile-photo" src="images/qinglin-xun-headshot.webp" width="480" height="640" alt="Portrait of Qinglin Xun" data-alt-en="Portrait of Qinglin Xun" data-alt-zh="荀清林的个人照片">
+      </div>
       <div class="about-copy">
-        <p class="eyebrow"><span class="lang-en">About me</span><span class="lang-zh">关于我</span></p>
-        <h1>Qinglin Xun <span>荀清林</span></h1>
-        <div class="lang-en">
-          <p>I am currently pursuing a Ph.D. in Information and Communication Engineering at Sun Yat-sen University. My academic advisor is <a href="https://sece.sysu.edu.cn/szll/js/rztx/1135748.htm" target="_blank" rel="noopener">Prof. Jinbei Zhang</a>. I also work as a research assistant at Pengcheng Laboratory, where I conduct research under the guidance of <a href="https://liweichao.github.io/" target="_blank" rel="noopener">Associate Research Fellow Weichao Li</a>.</p>
-          <p>During my doctoral studies, I have contributed to several projects associated with the National Key Research and Development Program of China. My research focuses primarily on communication algorithm acceleration and network measurement, particularly GPU-parallel acceleration of physical-layer algorithms and network performance monitoring.</p>
-          <p class="email-line"><strong>Email:</strong> <span class="email-address">xunqlin $at$ mail2.sysu.edu.cn</span> or <span class="email-address">xunql2023 $at$ gmail.com</span></p>
-          <div class="profile-links">
-            <a class="cv-download" href="cv/Qinglin-Xun-CV.pdf" download="Qinglin-Xun-CV.pdf">[CV download]</a>
-            <a class="scholar-link" href="https://scholar.google.com.hk/citations?user=kzZkC7UAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener"><img src="assets/icons/google-scholar.svg" alt="" aria-hidden="true"><span>Google Scholar</span></a>
+        <details class="bio-disclosure" lang="zh-CN">
+          <summary>中文简介</summary>
+          <div class="bio-panel">
+            <p>我目前在中山大学攻读信息与通信工程专业博士学位，指导导师为<a href="https://sece.sysu.edu.cn/szll/js/rztx/1135748.htm" target="_blank" rel="noopener">张金钡教授</a>。同时，我在鹏城实验室担任研究助理，指导老师为<a href="https://liweichao.github.io/" target="_blank" rel="noopener">李伟超副研究员</a>。</p>
+            <p>在读博期间，我参与了多项国家重点研发计划相关项目。我的研究主要聚焦于网络测量与通信算法加速，具体包括数据中心网络性能监测，以及基于 GPU 的无线物理层算法并行加速。</p>
           </div>
+        </details>
+        <p class="email-line"><strong lang="en">Email:</strong> <span class="email-address">xunqlin $at$ mail2.sysu.edu.cn</span> <span class="lang-en">or</span><span class="lang-zh">或</span> <span class="email-address">xunql2023 $at$ gmail.com</span></p>
+        <div class="profile-links">
+          <a class="cv-download" href="cv/Qinglin-Xun-CV.pdf" download="Qinglin-Xun-CV.pdf"><span class="lang-en">[CV download]</span><span class="lang-zh">[CV 下载]</span></a>
+          <a class="scholar-link" href="https://scholar.google.com.hk/citations?user=kzZkC7UAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener"><img src="assets/icons/google-scholar.svg" alt="" aria-hidden="true"><span lang="en">Google Scholar</span></a>
         </div>
-        <div class="lang-zh">
-          <p>我目前在中山大学攻读信息与通信工程专业博士学位，指导导师为<a href="https://sece.sysu.edu.cn/szll/js/rztx/1135748.htm" target="_blank" rel="noopener">张金钡教授</a>。同时，我在鹏城实验室担任研究助理并开展科研工作，指导老师为<a href="https://liweichao.github.io/" target="_blank" rel="noopener">李伟超副研究员</a>。</p>
-          <p>在读博期间，我参与了多项国家重点研发计划相关项目，研究主要聚焦于通信算法加速与网络测量，并在基于 GPU 并行加速的物理层算法及网络性能监测方面积累了研究成果。</p>
-          <p class="email-line"><strong>Email:</strong> <span class="email-address">xunqlin $at$ mail2.sysu.edu.cn</span> 或 <span class="email-address">xunql2023 $at$ gmail.com</span></p>
-          <div class="profile-links">
-            <a class="cv-download" href="cv/Qinglin-Xun-CV.pdf" download="Qinglin-Xun-CV.pdf">[CV 下载]</a>
-            <a class="scholar-link" href="https://scholar.google.com.hk/citations?user=kzZkC7UAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener"><img src="assets/icons/google-scholar.svg" alt="" aria-hidden="true"><span>Google Scholar</span></a>
-          </div>
-        </div>
-        <div class="research-tags" aria-label="Research interests">
+        <div class="research-tags" role="group" aria-labelledby="research-keywords">
+          <strong id="research-keywords" lang="en">Keywords:</strong>
           <span class="research-tag"><span class="lang-en">Network Measurement</span><span class="lang-zh">网络测量</span></span>
           <span class="research-tag"><span class="lang-en">Data Center Networks</span><span class="lang-zh">数据中心网络</span></span>
           <span class="research-tag"><span class="lang-en">GPU Computing</span><span class="lang-zh">GPU 计算</span></span>
           <span class="research-tag"><span class="lang-en">Massive MIMO</span><span class="lang-zh">大规模 MIMO</span></span>
         </div>
       </div>
-      <div class="about-portrait"><img class="profile-photo" src="images/Qinglin.png" alt="Portrait of Qinglin Xun"></div>
+    </section>
+
+    <section id="tools" class="page-section" aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="section-heading"><span class="lang-en">Tool</span><span class="lang-zh">工具</span></h2>
+      <div class="tool-entry">
+        <h3><a href="/tools/journals/"><span class="lang-en">Journal and Special Issue Tracker for Computer Networking and Communications</span><span class="lang-zh">计算机网络与通信期刊及特刊追踪</span></a></h3>
+        <p><span class="lang-en">I built this tool to bring together journal rankings, submission length limits, and open calls for special issues with their deadlines. It helps me find journals and special issues that fit a manuscript’s topic and submission timeline.</span><span class="lang-zh">我做了这个工具，把计算机网络与通信领域的期刊分区、投稿篇幅、特刊征稿和截稿日期集中在一起，方便根据论文主题和投稿时间找到合适的期刊或特刊。</span></p>
+      </div>
     </section>
 
     <section id="publications" class="page-section">
@@ -134,11 +142,10 @@
     <section id="projects" class="page-section">
       <h2 class="section-heading"><span class="lang-en">Research Projects</span><span class="lang-zh">研究项目</span></h2>
       <p class="section-copy"><span class="lang-en">Selected systems and research directions.</span><span class="lang-zh">部分研究方向与系统项目。</span></p>
-      <div class="content-grid">
+      <div class="content-grid research-projects-grid">
         <article class="content-card"><h3><span class="lang-en">GPU-Accelerated Massive MIMO Detection</span><span class="lang-zh">GPU 加速大规模 MIMO 检测</span></h3><p><span class="lang-en">Designed a Neumann-series approximate inverse and a hierarchical CUDA execution framework to reduce detection latency and improve throughput.</span><span class="lang-zh">设计 Neumann 级数近似求逆与层次化 CUDA 执行框架，以降低检测时延并提高吞吐率。</span></p></article>
         <article class="content-card"><h3><span class="lang-en">5D Wireless Channel Estimation</span><span class="lang-zh">五维无线信道估计</span></h3><p><span class="lang-en">Implemented GPU-accelerated SVD and Lanczos methods for high-dimensional channel parameters, reaching 10 ms-level processing.</span><span class="lang-zh">面向高维信道参数实现 GPU 加速的 SVD 与 Lanczos 方法，达到 10 毫秒级处理时延。</span></p></article>
         <article class="content-card"><h3><span class="lang-en">Data-Center Network Monitoring</span><span class="lang-zh">数据中心网络监测</span></h3><p><span class="lang-en">Built LMon around controllable ECMP probing, Lasso regression, and hypothesis testing to identify network failures with low monitoring overhead.</span><span class="lang-zh">基于可控 ECMP 探测、Lasso 回归和假设检验构建 LMon，以较低监测开销识别潜在网络故障。</span></p></article>
-        <article class="content-card"><h3><span class="lang-en">Embedded Intelligent Vehicles</span><span class="lang-zh">嵌入式智能车</span></h3><p><span class="lang-en">Developed a CMOS-camera line-following vehicle with PID control and a wireless-charging vehicle during undergraduate research.</span><span class="lang-zh">本科期间开发基于 CMOS 摄像头与 PID 控制的循迹车，以及无线充电智能车。</span></p></article>
       </div>
     </section>
 
@@ -146,13 +153,13 @@
 
   <footer class="site-footer">
     <p>Qinglin Xun · 荀清林</p>
-    <p><span class="lang-en">Last updated: October 2026.</span><span class="lang-zh">最后更新：2026 年 10 月。</span></p>
+    <p><span class="lang-en">Last updated: November 2026.</span><span class="lang-zh">最后更新：2026 年 11 月。</span></p>
   </footer>
 
   <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="assets/js/site.js?v=20261011-4" defer></script>
+  <script src="assets/js/site.js?v=20261130-2" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ def require_file(relative_path: str) -> str:
     path = ROOT / relative_path
     if not path.is_file():
         raise AssertionError(f"Required public path is missing: {relative_path}")
-    return path.read_text(encoding="utf-8", errors="strict") if path.suffix != ".pdf" else ""
+    return path.read_text(encoding="utf-8", errors="strict") if path.suffix not in {".pdf", ".webp"} else ""
 
 
 def require_text(content: str, expected: str, label: str) -> None:
@@ -146,6 +146,8 @@ def main() -> int:
     script = require_file("assets/js/site.js")
     require_file("assets/favicon.svg")
     require_file("assets/icons/google-scholar.svg")
+    headshot = "images/qinglin-xun-headshot.webp"
+    require_file(headshot)
     speed_detector = require_file("speeddetector/index.html")
     iscc_page = require_file("papers/xun2026efficient/index.html")
     robots = require_file("robots.txt")
@@ -184,13 +186,46 @@ def main() -> int:
     require_text(homepage, "Qinglin Xun Homepage", "index.html")
     require_text(homepage, "assets/css/site.css", "index.html")
     require_text(homepage, "assets/js/site.js", "index.html")
+    require_text(homepage, f'src="{headshot}"', "index.html")
+    require_text(homepage, f'property="og:image" content="https://ql-xun.github.io/{headshot}"', "index.html")
+    require_text(homepage, f'"image": "https://ql-xun.github.io/{headshot}"', "index.html")
+    require_order(
+        homepage,
+        [
+            'class="bio-panel" lang="en"',
+            '<details class="bio-disclosure" lang="zh-CN">',
+            '<summary>中文简介</summary>',
+            '我目前在中山大学',
+            '在读博期间',
+            '</details>',
+            'class="research-tags"',
+            'lang="en">Keywords:',
+        ],
+        "homepage introduction",
+    )
+    require_order(
+        homepage,
+        [
+            '</section>\n\n    <section id="tools" class="page-section"',
+            '<h2 id="tools-heading" class="section-heading">',
+            '<a href="/tools/journals/"><span class="lang-en">Journal and Special Issue Tracker',
+            '计算机网络与通信期刊及特刊追踪',
+            '<section id="publications" class="page-section">',
+        ],
+        "homepage tool section",
+    )
     for page_content, page_label in (
         (homepage, "index.html"),
         (hobbies_page, "hobbies.html"),
         (thoughts_page, "thoughts.html"),
     ):
-        require_text(page_content, "assets/css/site.css?v=20261011-4", page_label)
-        require_text(page_content, "assets/js/site.js?v=20261011-4", page_label)
+        require_text(page_content, 'class="personal-site"', page_label)
+        require_text(page_content, "assets/css/site.css?v=20261130-2", page_label)
+        require_text(page_content, "assets/js/site.js?v=20261130-2", page_label)
+    if 'class="personal-site"' in journals_page:
+        raise AssertionError("Journal Explorer must not inherit the personal-page theme")
+    if "About me" in homepage or "关于我" in homepage:
+        raise AssertionError("The homepage introduction must start with the profile name")
     require_text(homepage, 'href="hobbies.html"', "index.html")
     require_text(homepage, 'href="thoughts.html"', "index.html")
     require_text(hobbies_page, 'id="hobbiesContent"', "hobbies.html")
@@ -248,6 +283,8 @@ def main() -> int:
         raise AssertionError("Homepage title must not include academic/学术")
     if "Beyond research" in homepage or "Notes in progress" in homepage:
         raise AssertionError("Generic placeholder content must not return to the homepage")
+    if "Embedded Intelligent Vehicles" in homepage or "嵌入式智能车" in homepage:
+        raise AssertionError("The undergraduate vehicle project must not return to the homepage")
 
     for removed_asset in (
         "stylesheet.css",
